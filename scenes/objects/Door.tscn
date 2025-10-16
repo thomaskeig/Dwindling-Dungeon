@@ -1,0 +1,119 @@
+[gd_scene load_steps=10 format=3 uid="uid://ba241p186k4oy"]
+
+[ext_resource type="Texture2D" uid="uid://bs2h22xdu0yj3" path="res://assets/Images/cave_tileset/PNG/wall_11.png" id="1_dfkju"]
+[ext_resource type="Script" uid="uid://c04336i6hpne3" path="res://scripts/Door.gd" id="1_rb0us"]
+[ext_resource type="Texture2D" uid="uid://bcw05hmpwl0vb" path="res://assets/Images/cave_tileset/PNG/wall_12.png" id="2_rb0us"]
+[ext_resource type="Texture2D" uid="uid://ctmlb76r7e4sr" path="res://assets/Images/cave_tileset/PNG/wall_13.png" id="3_pvq0t"]
+[ext_resource type="Texture2D" uid="uid://c66yi7ntymqe3" path="res://assets/Images/cave_tileset/PNG/wall_14.png" id="4_hnqep"]
+[ext_resource type="AudioStream" uid="uid://bxksllfa0qro6" path="res://assets/audio/sound_effects/door.mp3" id="6_pvq0t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rb0us"]
+size = Vector2(255, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pvq0t"]
+size = Vector2(30, 260)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hnqep"]
+size = Vector2(413, 331)
+
+[node name="Door" type="Node2D" groups=["Doors"]]
+script = ExtResource("1_rb0us")
+uid = "%s-%s-%s-%s-%s"
+metadata/_custom_type_script = "uid://c04336i6hpne3"
+
+[node name="north_south" type="Node2D" parent="."]
+
+[node name="closed" type="Node2D" parent="north_south"]
+
+[node name="door_left_closed" type="Sprite2D" parent="north_south/closed"]
+texture = ExtResource("1_dfkju")
+
+[node name="door_right_closed" type="Sprite2D" parent="north_south/closed"]
+texture = ExtResource("2_rb0us")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="north_south/closed"]
+
+[node name="north_south_collision_box" type="CollisionShape2D" parent="north_south/closed/StaticBody2D"]
+position = Vector2(-0.5, 33)
+shape = SubResource("RectangleShape2D_rb0us")
+
+[node name="open" type="Node2D" parent="north_south"]
+visible = false
+
+[node name="not_flipped" type="Node2D" parent="north_south/open"]
+
+[node name="door_left_open_up" type="Sprite2D" parent="north_south/open/not_flipped"]
+position = Vector2(-111, -113)
+texture = ExtResource("3_pvq0t")
+
+[node name="door_right_open_up" type="Sprite2D" parent="north_south/open/not_flipped"]
+position = Vector2(110, -114)
+texture = ExtResource("3_pvq0t")
+
+[node name="flipped" type="Node2D" parent="north_south/open"]
+visible = false
+
+[node name="door_right_open_down" type="Sprite2D" parent="north_south/open/flipped"]
+position = Vector2(112, -1)
+texture = ExtResource("4_hnqep")
+
+[node name="door_left_open_down" type="Sprite2D" parent="north_south/open/flipped"]
+position = Vector2(-113, -1)
+texture = ExtResource("4_hnqep")
+
+[node name="east_west" type="Node2D" parent="."]
+visible = false
+
+[node name="open" type="Node2D" parent="east_west"]
+visible = false
+
+[node name="not_flipped" type="Node2D" parent="east_west/open"]
+
+[node name="door_top_open_left" type="Sprite2D" parent="east_west/open/not_flipped"]
+position = Vector2(-115, -65)
+texture = ExtResource("2_rb0us")
+
+[node name="door_bottom_open_left" type="Sprite2D" parent="east_west/open/not_flipped"]
+position = Vector2(-113, 177)
+texture = ExtResource("2_rb0us")
+
+[node name="flipped" type="Node2D" parent="east_west/open"]
+visible = false
+
+[node name="door_bottom_open_right" type="Sprite2D" parent="east_west/open/flipped"]
+position = Vector2(113, 176)
+texture = ExtResource("1_dfkju")
+
+[node name="door_top_open_right" type="Sprite2D" parent="east_west/open/flipped"]
+position = Vector2(113, -64)
+texture = ExtResource("1_dfkju")
+
+[node name="closed" type="Node2D" parent="east_west"]
+
+[node name="door_bottom_closed" type="Sprite2D" parent="east_west/closed"]
+position = Vector2(0, 65)
+texture = ExtResource("3_pvq0t")
+
+[node name="door_top closed" type="Sprite2D" parent="east_west/closed"]
+position = Vector2(0, -64)
+texture = ExtResource("4_hnqep")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="east_west/closed"]
+
+[node name="east_west_collision_box" type="CollisionShape2D" parent="east_west/closed/StaticBody2D"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_pvq0t")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(7.5, 42.5)
+shape = SubResource("RectangleShape2D_hnqep")
+
+[node name="sfx_door" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_pvq0t")
+volume_db = -5.0
+bus = &"SFX"
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

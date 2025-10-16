@@ -1,0 +1,117 @@
+[gd_scene load_steps=14 format=3 uid="uid://50qngh3lx6j1"]
+
+[ext_resource type="Script" uid="uid://d4hsdofjbwnw1" path="res://scripts/enemy_character.gd" id="1_rb352"]
+[ext_resource type="Texture2D" uid="uid://bv5lismn7dme0" path="res://assets/Images/Character sheet/WEEWAE AWE EA WE.png" id="7_08xk8"]
+[ext_resource type="AudioStream" uid="uid://cephncgeb8lw0" path="res://assets/audio/sound_effects/scream.mp3" id="8_8i407"]
+[ext_resource type="AudioStream" uid="uid://dkuhnkytenpnm" path="res://assets/audio/sound_effects/heartbeat.mp3" id="9_8i407"]
+[ext_resource type="Script" uid="uid://cf7744ssi782r" path="res://scenes/pawns/state_machine.gd" id="38_gpg4b"]
+[ext_resource type="Script" uid="uid://cccc1lev7x73e" path="res://scripts/States/enemy_idle.gd" id="39_ogxcx"]
+[ext_resource type="Script" uid="uid://kojct0mmeu2r" path="res://scripts/States/EnemyFlee.gd" id="40_gr00t"]
+[ext_resource type="Script" uid="uid://diqxjxv3uktok" path="res://scripts/States/EnemyAttack.gd" id="41_ayfi1"]
+[ext_resource type="Script" uid="uid://bfixxqv6u0cg8" path="res://scripts/States/EnemyStalk.gd" id="42_ayfi1"]
+
+[sub_resource type="Gradient" id="Gradient_08xk8"]
+offsets = PackedFloat32Array(0.14360313, 0.65013057)
+colors = PackedColorArray(0.96259046, 0.07016479, 0.37804863, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ce0i1"]
+gradient = SubResource("Gradient_08xk8")
+fill = 1
+fill_from = Vector2(0.495, 0.485)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aafo5"]
+size = Vector2(144.98703, 150.18184)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gr00t"]
+radius = 400.0
+
+[node name="EnemyCharacter" type="CharacterBody2D"]
+position = Vector2(-1, 5)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_rb352")
+min_attack_cooldown = 2.0
+max_attack_cooldown = 8.0
+aggro_radius = 800.0
+min_blink_interval = 10.0
+max_blink_interval = 5.0
+
+[node name="EyeLightLeft" type="PointLight2D" parent="."]
+position = Vector2(9.70102, -20.224293)
+rotation = -0.41364303
+scale = Vector2(0.34848118, 0.21983042)
+energy = 4.44
+texture = SubResource("GradientTexture2D_ce0i1")
+offset = Vector2(-15.76, 9.505)
+texture_scale = 0.54
+
+[node name="EyeLightRight" type="PointLight2D" parent="."]
+position = Vector2(-3.7951245, -20.725414)
+rotation = 0.35430184
+scale = Vector2(0.26917034, 0.1495391)
+energy = 4.37
+texture = SubResource("GradientTexture2D_ce0i1")
+offset = Vector2(8.585, 8.135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.9073486e-06, -9.536743e-07)
+scale = Vector2(0.505, 0.505)
+shape = SubResource("RectangleShape2D_aafo5")
+metadata/_edit_group_ = true
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("38_gpg4b")
+initial_state = NodePath("EnemyIdle")
+
+[node name="EnemyIdle" type="Node" parent="StateMachine" node_paths=PackedStringArray("enemy")]
+script = ExtResource("39_ogxcx")
+enemy = NodePath("../..")
+metadata/_custom_type_script = "uid://cccc1lev7x73e"
+
+[node name="EnemyFlee" type="Node" parent="StateMachine" node_paths=PackedStringArray("enemy")]
+script = ExtResource("40_gr00t")
+enemy = NodePath("../..")
+
+[node name="EnemyAttack" type="Node" parent="StateMachine" node_paths=PackedStringArray("enemy")]
+script = ExtResource("41_ayfi1")
+enemy = NodePath("../..")
+
+[node name="EnemyStalk" type="Node" parent="StateMachine" node_paths=PackedStringArray("enemy")]
+script = ExtResource("42_ayfi1")
+enemy = NodePath("../..")
+
+[node name="ReactionTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 30.0
+
+[node name="AggroArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AggroArea"]
+scale = Vector2(1.015, 1.015)
+shape = SubResource("CircleShape2D_gr00t")
+debug_color = Color(0.83506703, 0.36418805, 0.37041005, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-0.523, -1.55)
+scale = Vector2(0.488, 0.488)
+texture = ExtResource("7_08xk8")
+
+[node name="BlinkTimer" type="Timer" parent="."]
+wait_time = 9.020644836011543
+
+[node name="sfx_hit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_8i407")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="sfx_heartbeat" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_8i407")
+volume_db = 5.0
+bus = &"SFX"
+parameters/looping = true
+
+[connection signal="timeout" from="ReactionTimer" to="." method="_on_reaction_timer_timeout"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

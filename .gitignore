@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# translation files that are auto generated from CSV
+*.translation
+
+# for excluding any sandbox folders from version control
+**/sandbox/
+
+# exclude software specific workstation+ code
+.obsidian/

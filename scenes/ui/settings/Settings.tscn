@@ -1,0 +1,128 @@
+[gd_scene load_steps=8 format=3 uid="uid://e60s8g51ok4e"]
+
+[ext_resource type="Script" uid="uid://dw8o04hqg2m44" path="res://scripts/settings.gd" id="1_7oi5m"]
+[ext_resource type="PackedScene" uid="uid://ti4b6ww0mrcm" path="res://scenes/ui/menu/MenuBackground.tscn" id="1_wcv47"]
+[ext_resource type="AudioStream" uid="uid://305ralw10yck" path="res://assets/audio/music/DefaultMusic.mp3" id="3_3x2gm"]
+[ext_resource type="AudioStream" uid="uid://xm7fsyvg7io" path="res://assets/audio/sound_effects/DefaultSoundEffect.mp3" id="4_5srx6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu/ExitToMainMenuButton.tscn" id="5_5srx6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7oi5m"]
+font_size = 42
+
+[sub_resource type="LabelSettings" id="LabelSettings_wyiwp"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7oi5m")
+
+[node name="Background" parent="." instance=ExtResource("1_wcv47")]
+layout_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.2
+anchor_right = 0.8
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Settings"
+label_settings = SubResource("LabelSettings_7oi5m")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Master Volume"
+label_settings = SubResource("LabelSettings_wyiwp")
+vertical_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Music"
+label_settings = SubResource("LabelSettings_wyiwp")
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "SFX"
+label_settings = SubResource("LabelSettings_wyiwp")
+vertical_alignment = 1
+
+[node name="SoundEffectsSlider" type="HSlider" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="MusictestButton" type="Button" parent="VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+text = "Test Music"
+
+[node name="SFXTestButton" type="Button" parent="VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+text = "Test Sound Effects"
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_3x2gm")
+bus = &"Music"
+
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_5srx6")
+bus = &"SFX"
+
+[node name="ExitToMainMenuButton" parent="." instance=ExtResource("5_5srx6")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.1
+anchor_bottom = 0.1
+
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer/MasterSlider" to="." method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer2/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer3/SoundEffectsSlider" to="." method="_on_sound_effects_slider_value_changed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer4/MusictestButton" to="." method="_on_musictest_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer4/SFXTestButton" to="." method="_on_sfx_test_button_pressed"]
